@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THIS IS ME ★</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Anton&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090610;
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+}
+
+/* GRAIN TEXTURE */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: .17;
+    background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+    mix-blend-mode: screen;
+}
+
+/* BACKGROUND GLOW */
+body::after {
+    content: "";
+    position: fixed;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle,
+        rgba(180, 30, 255, .22),
+        transparent 70%);
+    top: -200px;
+    right: -200px;
+    pointer-events: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 0 80px;
+}
+
+/* HEADER */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #6b4b89;
+    padding-bottom: 18px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #e8ff70;
+}
+
+.hero {
+    margin-top: 65px;
+    position: relative;
+}
+
+.small-label {
+    color: #ff65c8;
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+h1 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(75px, 15vw, 165px);
+    line-height: .85;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: -4px;
+}
+
+h1 span {
+    color: #eaff65;
+    text-shadow: 5px 5px #9a36ff;
+}
+
+.subtitle {
+    margin-top: 25px;
+    color: #b7a5d0;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+/* PROFILE SECTION */
+.profile {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 35px;
+    margin-top: 70px;
+    align-items: center;
+}
+
+.photo-frame {
+    position: relative;
+    background: linear-gradient(135deg,
+        #a72aff, #ff55ba, #eaff65);
+    padding: 9px;
+    transform: rotate(-3deg);
+    box-shadow: 15px 15px 0 #27203b;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+    background: #21132f;
+}
+
+.photo-tag {
+    position: absolute;
+    bottom: -20px;
+    right: -15px;
+    background: #eaff65;
+    color: #090610;
+    padding: 12px 20px;
+    font-size: 12px;
+    font-weight: bold;
+    transform: rotate(5deg);
+}
+
+/* INFO */
+.info h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 55px;
+    color: #ff65c8;
+    margin-bottom: 25px;
+}
+
+.info-item {
+    border-bottom: 1px solid #59416e;
+    padding: 16px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.info-item .label {
+    color: #a88dbf;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.info-item .value {
+    color: #eaff65;
+    font-weight: bold;
+    text-align: right;
+}
+
+/* HOBBIES */
+.hobbies {
+    margin-top: 100px;
+    padding: 35px;
+    background: #171020;
+    border: 1px solid #9b4bcb;
+    position: relative;
+}
+
+.hobbies h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: 65px;
+    color: #a85aff;
+}
+
+.hobby-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.hobby {
+    padding: 13px 20px;
+    border: 1px solid #ff65c8;
+    border-radius: 50px;
+    color: #ff9bdd;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.hobby:hover {
+    background: #ff65c8;
+    color: black;
+    transform: rotate(-4deg) scale(1.08);
+}
+
+/* LINK */
+.link-section {
+    text-align: center;
+    margin-top: 100px;
+}
+
+.link-section h2 {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(45px, 8vw, 85px);
+    color: #eaff65;
+}
+
+.link-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 18px 35px;
+    background: #ff65c8;
+    color: #090610;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    box-shadow: 7px 7px #7440ff;
+    transition: .3s;
+}
+
+.link-button:hover {
+    background: #eaff65;
+    box-shadow: 10px 10px #ff65c8;
+    transform: translate(-4px, -4px);
+}
+
+/* FOOTER */
+footer {
+    margin-top: 100px;
+    padding-top: 20px;
+    border-top: 1px solid #59416e;
+    display: flex;
+    justify-content: space-between;
+    color: #917ba6;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.star {
+    color: #eaff65;
+    font-size: 25px;
+}
+
+@media(max-width: 700px) {
+    .profile {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-frame img {
+        height: 350px;
+    }
+
+    .info h2 {
+        font-size: 45px;
+    }
+
+    .hobbies h2 {
+        font-size: 48px;
+    }
+
+    footer {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <header class="topbar">
+        <span>✳ PERSONAL ARCHIVE</span>
+        <span>ISSUE NO. 001 — 2026</span>
+    </header>
+
+    <section class="hero">
+        <p class="small-label">✦ WELCOME TO MY LITTLE UNIVERSE ✦</p>
+        <h1>THIS IS<br><span>ME.</span></h1>
+        <p class="subtitle">
+            A LITTLE BIT OF CHAOS. A LOT OF PERSONALITY.
+        </p>
+    </section>
+
+    <section class="profile">
+
+        <div class="photo-frame">
+            <!-- REPLACE WITH YOUR PHOTO URL -->
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxFn9GFy9KGCNLK8fkTMekZTwOZtNkszNSG2jyk227QgtGOOAhGY1rrB_Q&s=10"
+                 alt="My profile picture">
+            <div class="photo-tag">★ THAT'S ME!</div>
+        </div>
+
+        <div class="info">
+            <h2>THE BASICS.</h2>
+
+            <div class="info-item">
+                <span class="label">NAME</span>
+                <span class="value">Bibijemal Rustemova ♡</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">SCHOOL</span>
+                <span class="value">UEIS</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">AGE</span>
+                <span class="value">16</span>
+            </div>
+
+            <div class="info-item">
+                <span class="label">VIBE</span>
+                <span class="value">One of a kind.</span>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="hobbies">
+        <span class="star">✳</span>
+        <h2>THINGS I LOVE.</h2>
+        <p style="color:#b7a5d0; margin-top:10px;">
+            Little things that make me, ME.
+        </p>
+
+        <div class="hobby-list">
+            <span class="hobby">♡ DRAWING</span>
+            <span class="hobby">✦ VIDEO GAMES</span>
+            <span class="hobby">★ ARTS</span>
+            <span class="hobby">☾ SEWING </span>
+            <span class="hobby">✿OSU</span>
+        </div>
+    </section>
+
+    <section class="link-section">
+        <p class="small-label">✦ FIND ME HERE ✦</p>
+        <h2>LET'S CONNECT.</h2>
+
+        <!-- REPLACE WITH YOUR LINK -->
+        <a href="https://example.com"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="link-button">
+            CLICK ME ↗
+        </a>
+    </section>
+
+    <footer>
+        <span>MADE WITH ♡ AND A LITTLE CHAOS</span>
+        <span>END OF TRANSMISSION ✳</span>
+    </footer>
+
+</div>
+</body>
+</html>
